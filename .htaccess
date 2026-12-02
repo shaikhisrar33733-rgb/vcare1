@@ -7,18 +7,19 @@ DirectoryIndex index.html index.php
 
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    RewriteBase /
 
     # =========================================================================
     # 0. CANONICAL CLEAN REDIRECTS FOR ANY /index/ OR /index PATHS
     # =========================================================================
     # Rule 0A: If /blog/index or /blog/index/ or /sub/index/ is requested in the browser,
     # immediately 301 redirect to /sub/ (e.g. /blog/index/ -> /blog/)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.+?)/+index/?(?:\.html)?[\s?] [NC]
     RewriteRule ^ /%1/ [R=301,L]
 
     # Rule 0B: If /index or /index/ or /index.html is requested at root,
     # immediately 301 redirect to /
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+index/?(?:\.html)?[\s?] [NC]
     RewriteRule ^ / [R=301,L]
 
@@ -29,7 +30,8 @@ DirectoryIndex index.html index.php
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
 
-    # Enforce HTTPS (compatible with Hostinger reverse proxy and SSL termination)
+    # Enforce HTTPS (skip on localhost / 127.0.0.1 for local XAMPP development)
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteCond %{HTTPS} off
     RewriteCond %{HTTP:X-Forwarded-Proto} !https
     RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
@@ -39,9 +41,9 @@ DirectoryIndex index.html index.php
     # =========================================================================
     # 301 Redirect direct requests for page.html to clean directory page/
     # Strictly exclude index.html (already handled by Rule 0A and 0B)
-    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+(.*?)/?([^/]+)\.html[?\s] [NC]
-    RewriteCond %2 !^index$ [NC]
-    RewriteRule ^(.*?)/?([^/]+)\.html$ /$1/$2/ [R=301,L]
+    RewriteCond %{THE_REQUEST} ^[A-Z]{3,}\s/+([^\s?]+)\.html(?:[\s?]|$) [NC]
+    RewriteCond %1 !index$ [NC]
+    RewriteRule ^ /%1/ [R=301,L]
 
     # =========================================================================
     # 3. INTERNAL REWRITE TO SERVE .HTML FILES FOR CLEAN URLS
