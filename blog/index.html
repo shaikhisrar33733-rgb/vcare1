@@ -407,11 +407,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				.lg-thumb-item.active {
 					opacity: 1;
 				}
-	         </style> <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><link href="../assets/mobile-optimizations.css?v=3.6" rel="stylesheet">
-</link></meta></meta></meta></meta><style id="vcare-blog-sidebar-fix">
+	         </style> <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/><link href="../assets/mobile-optimizations.css?v=3.6" rel="stylesheet"/>
+<style id="vcare-blog-sidebar-fix">
 /* Scoped sidebar layout and vertical spacing fix for blog/index.html only */
 .elementor-333 .elementor-element.elementor-element-200132e > .elementor-widget-wrap {
   align-content: flex-start;
+  box-sizing: border-box;
+}
+.elementor-333 .elementor-element.elementor-element-200132e > .elementor-widget-wrap > .elementor-element {
+  width: 100%;
   box-sizing: border-box;
 }
 .elementor-333 .elementor-element.elementor-element-200132e .elementor-widget:not(:last-child) {
@@ -426,7 +430,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   margin-bottom: 10px !important;
 }
 .elementor-333 .elementor-element.elementor-element-0d36e60 {
-  margin: -4px 0 14px 0 !important;
+  margin: -4px 0 16px 0 !important;
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-filters {
   display: none !important;
@@ -435,12 +439,18 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid {
   margin: 0 !important;
+  height: auto !important;
+  position: static !important;
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item {
   position: static !important;
-  margin-bottom: 14px !important;
-  padding-bottom: 14px !important;
+  left: auto !important;
+  top: auto !important;
+  width: 100% !important;
+  margin: 0 0 14px 0 !important;
+  padding: 0 0 14px 0 !important;
   border-bottom: 1px solid #f0f0f0;
+  box-sizing: border-box;
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item:last-child {
   margin-bottom: 0 !important;
@@ -448,20 +458,106 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   border-bottom: none;
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-title {
-  margin: 0 0 4px 0 !important;
-  line-height: 1.4 !important;
+  margin: 0 0 6px 0 !important;
+  line-height: 1.45 !important;
+}
+.elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-title a {
+  line-height: 1.45 !important;
 }
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-date .inner-block,
 .elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-comments .inner-block {
   margin: 0 6px 0 0 !important;
 }
+.elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-excerpt {
+  margin: 6px 0 8px 0 !important;
+  line-height: 1.55 !important;
+}
+.elementor-333 .elementor-element.elementor-element-4b16fc1 .wpr-grid-item-read-more {
+  margin-top: 6px !important;
+}
 
 /* 2. Emergency Call section */
 .elementor-333 .elementor-element.elementor-element-6362448 {
+  width: 100%;
   margin: 24px 0 !important;
 }
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box {
+  display: flex !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 280px !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 1 !important;
+  overflow: hidden !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-bg-image {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  z-index: 1 !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-bg-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  background-color: rgba(36, 43, 95, 0.75) !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-content {
+  position: relative !important;
+  z-index: 3 !important;
+  width: 100% !important;
+  min-height: 280px !important;
+  padding: 28px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  align-items: flex-start !important;
+  text-align: left !important;
+  box-sizing: border-box !important;
+}
 .elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-icon:empty {
-  display: none;
+  display: none !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-title {
+  margin: 0 0 8px 0 !important;
+  line-height: 1.3 !important;
+  color: #ffffff !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-description {
+  margin: 0 0 16px 0 !important;
+  line-height: 1.6 !important;
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-description p {
+  margin: 0 !important;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-btn-wrap {
+  width: 100%;
+}
+.elementor-333 .elementor-element.elementor-element-6362448 .wpr-promo-box-btn {
+  position: relative !important;
+  z-index: 4 !important;
+  display: inline-block !important;
+  padding: 10px 28px !important;
+  background-color: #F84365 !important;
+  color: #ffffff !important;
+  border-radius: 4px !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
 }
 
 /* 3. Categories section */
@@ -471,26 +567,52 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 .elementor-333 .elementor-element.elementor-element-d87bec3 {
   margin: -4px 0 14px 0 !important;
 }
+.elementor-333 .elementor-element.elementor-element-08e8dc0 {
+  width: 100%;
+}
 .elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
   list-style: none !important;
 }
 .elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li {
+  width: 100% !important;
   margin: 0 !important;
   padding: 0 !important;
+  border-bottom: 1px solid #f0f0f0;
+}
+.elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li:last-child {
+  border-bottom: none;
 }
 .elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li a {
   display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  padding: 6px 0 !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  width: 100% !important;
+  gap: 12px;
+  padding: 8px 0 !important;
   text-decoration: none;
+  box-sizing: border-box;
 }
 .elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li .wpr-tax-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 8px;
+  text-align: left;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li .wpr-tax-wrap svg {
+  flex-shrink: 0;
+}
+.elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li > a > span:last-child {
+  flex-shrink: 0;
+  white-space: nowrap;
+  text-align: right;
 }
 .elementor-333 .elementor-element.elementor-element-08e8dc0 .wpr-taxonomy-list li .wpr-term-count {
   white-space: nowrap;
@@ -1252,7 +1374,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </div>
 </div>
 <div class="elementor-element elementor-element-4b16fc1 wpr-grid-columns-1 wpr-grid-columns--laptop1 wpr-grid-columns--tablet2 wpr-grid-columns--mobile1 wpr-item-styles-inner elementor-widget elementor-widget-wpr-grid" data-e-type="widget" data-element_type="widget" data-id="4b16fc1" data-widget_type="wpr-grid.default">
-<ul class="wpr-grid-filters elementor-clearfix wpr-grid-filters-sep-right"><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span class="wpr-grid-filters-item wpr-active-filter" data-filter="*">All Post</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","all-check"]' data-filter=".category-all-check">All Check</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","cardiology-heart-care"]' data-filter=".category-cardiology-heart-care">Cardiology &amp; Heart Care</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","child-healthcare"]' data-filter=".category-child-healthcare">Child Healthcare</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","diagnostics-pathology"]' data-filter=".category-diagnostics-pathology">Diagnostics &amp; Pathology</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","doctors"]' data-filter=".category-doctors">Doctors</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","emergency"]' data-filter=".category-emergency">Emergency</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","general-surgery"]' data-filter=".category-general-surgery">General Surgery</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","health-wellness-preventive-care"]' data-filter=".category-health-wellness-preventive-care">Health &amp; Wellness / Preventive Care</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","health-checkup"]' data-filter=".category-health-checkup">Health Checkup</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","healthcare-medical-services"]' data-filter=".category-healthcare-medical-services">Healthcare / Medical Services</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","healthcare-medical-services-2"]' data-filter=".category-healthcare-medical-services-2">Healthcare &amp; Medical Services</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","hospital"]' data-filter=".category-hospital">Hospital</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","icu"]' data-filter=".category-icu">ICU</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","infographic-healthcare-medical-services"]' data-filter=".category-infographic-healthcare-medical-services">Infographic / Healthcare &amp; Medical Services</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","maternity"]' data-filter=".category-maternity">Maternity</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","medical-health-diagnostic-services"]' data-filter=".category-medical-health-diagnostic-services">Medical &amp; Health / Diagnostic Services</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","nephrology-dialysis"]' data-filter=".category-nephrology-dialysis">Nephrology &amp; Dialysis</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","neurology-neurosurgery"]' data-filter=".category-neurology-neurosurgery">Neurology &amp; Neurosurgery</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","news"]' data-filter=".category-news">news</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","oncology-cancer-care"]' data-filter=".category-oncology-cancer-care">Oncology / Cancer Care</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","orthopaedics-bone-care"]' data-filter=".category-orthopaedics-bone-care">Orthopaedics &amp; Bone Care</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","paediatrics"]' data-filter=".category-paediatrics">Paediatrics</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","public"]' data-filter=".category-public">public</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","review"]' data-filter=".category-review">review</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","spine-care-neurosurgery"]' data-filter=".category-spine-care-neurosurgery">Spine Care &amp; Neurosurgery</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","urology-kidney-care"]' data-filter=".category-urology-kidney-care">Urology &amp; Kidney Care</span><em class="wpr-grid-filters-sep"></em></li><li class="wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-none"><span data-ajax-filter='["category","vaccination-immunisation"]' data-filter=".category-vaccination-immunisation">Vaccination &amp; Immunisation</span><em class="wpr-grid-filters-sep"></em></li></ul><section class="wpr-grid elementor-clearfix" data-advanced-filters="no" data-settings='{"layout":"list","stick_last_element_to_bottom":"no","columns_desktop":"1","gutter_hr":15,"gutter_hr_mobile":15,"gutter_hr_mobile_extra":15,"gutter_hr_tablet":15,"gutter_hr_tablet_extra":15,"gutter_hr_laptop":15,"gutter_hr_widescreen":15,"gutter_vr":15,"gutter_vr_mobile":"","gutter_vr_mobile_extra":"","gutter_vr_tablet":"","gutter_vr_tablet_extra":15,"gutter_vr_laptop":15,"gutter_vr_widescreen":15,"animation":"default","animation_duration":0.3,"animation_delay":0.1,"deeplinking":"","filters_linkable":"no","filters_default_filter":"","filters_count":"","filters_hide_empty":"no","filters_animation":"default","filters_animation_duration":0.3,"filters_animation_delay":0.1,"pagination_type":"load-more","pagination_max_pages":37,"media_align":"left","media_width":0,"media_distance":20,"lightbox":{"selector":".wpr-grid-image-wrap","iframeMaxWidth":"60%","hash":false,"autoplay":"true","pause":5000,"progressBar":"true","counter":"true","controls":"true","getCaptionFromTitleOrAlt":"true","thumbnail":"","showThumbByDefault":"","share":"","zoom":"true","fullScreen":"true","download":"true"}}'><article class="wpr-grid-item elementor-clearfix post-3006 post type-post status-publish format-standard hentry category-hospital category-cardiology">
+<section class="wpr-grid elementor-clearfix" data-advanced-filters="no" data-settings='{"layout":"list","stick_last_element_to_bottom":"no","columns_desktop":"1","gutter_hr":15,"gutter_hr_mobile":15,"gutter_hr_mobile_extra":15,"gutter_hr_tablet":15,"gutter_hr_tablet_extra":15,"gutter_hr_laptop":15,"gutter_hr_widescreen":15,"gutter_vr":15,"gutter_vr_mobile":"","gutter_vr_mobile_extra":"","gutter_vr_tablet":"","gutter_vr_tablet_extra":15,"gutter_vr_laptop":15,"gutter_vr_widescreen":15,"animation":"default","animation_duration":0.3,"animation_delay":0.1,"deeplinking":"","filters_linkable":"no","filters_default_filter":"","filters_count":"","filters_hide_empty":"no","filters_animation":"default","filters_animation_duration":0.3,"filters_animation_delay":0.1,"pagination_type":"load-more","pagination_max_pages":37,"media_align":"left","media_width":0,"media_distance":20,"lightbox":{"selector":".wpr-grid-image-wrap","iframeMaxWidth":"60%","hash":false,"autoplay":"true","pause":5000,"progressBar":"true","counter":"true","controls":"true","getCaptionFromTitleOrAlt":"true","thumbnail":"","showThumbByDefault":"","share":"","zoom":"true","fullScreen":"true","download":"true"}}'><article class="wpr-grid-item elementor-clearfix post-3006 post type-post status-publish format-standard hentry category-hospital category-cardiology">
 <div class="wpr-grid-item-inner">
 <div class="wpr-grid-item-below-content elementor-clearfix">
 <h2 class="wpr-grid-item-title elementor-repeater-item-c8cae55 wpr-grid-item-display-block wpr-grid-item-align-left wpr-pointer-none wpr-pointer-line-fx wpr-pointer-fx-fade">
