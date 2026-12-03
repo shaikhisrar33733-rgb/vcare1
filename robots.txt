@@ -1,5 +1,5 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://vcaremultispecialityhospital.in/sitemap.xml
+Sitemap: https://shaikhisrar33733-rgb.github.io/vcare1/sitemap.xml
 
