@@ -804,3 +804,74 @@ function initBlogNavFix() {
         });
     }
 }
+
+// 9. Fast Static Blog "Load More" Handler (bypasses dead WordPress admin-ajax.php)
+(function initFastBlogLoadMore() {
+    var INITIAL_VISIBLE = 18;
+
+    function prepareDeferredCards() {
+        var gridWrap = document.querySelector('.elementor-element-08364ee');
+        if (!gridWrap) return;
+        var grid = gridWrap.querySelector('section.wpr-grid');
+        if (!grid) return;
+
+        var items = grid.querySelectorAll('article.wpr-grid-item');
+        items.forEach(function(item, idx) {
+            var img = item.querySelector('img');
+            if (img && !img.hasAttribute('loading')) {
+                img.setAttribute('loading', 'lazy');
+            }
+            if (idx >= INITIAL_VISIBLE) {
+                item.setAttribute('data-wpr-deferred', '1');
+                item.style.display = 'none';
+            }
+        });
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', prepareDeferredCards);
+    } else {
+        prepareDeferredCards();
+    }
+
+    document.addEventListener('click', function(e) {
+        var btn = e.target.closest('.wpr-load-more-btn');
+        if (!btn) return;
+
+        e.preventDefault();
+        e.stopPropagation();
+        e.stopImmediatePropagation();
+
+        if (btn.dataset.wprDone === '1') return;
+        btn.dataset.wprDone = '1';
+
+        var pagination = btn.closest('.wpr-grid-pagination');
+        var widget = btn.closest('.elementor-widget-wpr-grid') || document.querySelector('.elementor-element-08364ee');
+        var grid = widget ? widget.querySelector('section.wpr-grid') : null;
+
+        if (grid) {
+            var deferred = grid.querySelectorAll('article.wpr-grid-item[data-wpr-deferred="1"]');
+            deferred.forEach(function(item) {
+                item.removeAttribute('data-wpr-deferred');
+                item.style.display = '';
+            });
+
+            if (window.jQuery && window.jQuery.fn && window.jQuery.fn.isotope) {
+                try {
+                    var $grid = window.jQuery(grid);
+                    if ($grid.data('isotope')) {
+                        $grid.isotope('layout');
+                    }
+                } catch (err) {}
+            }
+        }
+
+        btn.style.display = 'none';
+        if (pagination) {
+            var spinner = pagination.querySelector('.wpr-pagination-loading');
+            if (spinner) spinner.style.display = 'none';
+            var finish = pagination.querySelector('.wpr-pagination-finish');
+            if (finish) finish.style.display = 'block';
+        }
+    }, true);
+})();
